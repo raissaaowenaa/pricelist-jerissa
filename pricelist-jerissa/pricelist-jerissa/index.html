@@ -23,6 +23,7 @@
   --t10:#ffe3f3; --t10i:#c0459a;
   --t11:#ffece9; --t11i:#cf4b3f;
   --t12:#e3f6f8; --t12i:#1d8293;
+  --t13:#eaf6e4; --t13i:#3d8a35;
   --display:"Fredoka","Nunito",ui-rounded,system-ui,sans-serif;
   --body:"Nunito",ui-rounded,system-ui,sans-serif;
 }
@@ -71,6 +72,10 @@ h1{color:var(--ink);text-shadow:3px 3px 0 var(--pink-line)}
 .tile[href="#cari-jurnal"]{--c:var(--t11);--ci:var(--t11i)}
 .tile[href="#cari-data"]{--c:var(--t12);--ci:var(--t12i)}
 #cari-data .page-head{--c:var(--t12);--ci:var(--t12i)}
+.tile[href="#hitung-data"]{--c:var(--t13);--ci:var(--t13i)}
+#hitung-data .page-head{--c:var(--t13);--ci:var(--t13i)}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw span{background:var(--t13);color:var(--t13i);font-weight:800;font-size:.85rem;border-radius:999px;padding:5px 12px}
 .formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;background:var(--pink-soft);border-radius:16px;padding:12px 14px;font-weight:800;text-align:center}
 .formula span{background:var(--paper);border-radius:999px;padding:4px 12px}
 .field input[type=number]{width:8rem}
@@ -80,6 +85,8 @@ h1{color:var(--ink);text-shadow:3px 3px 0 var(--pink-line)}
 .uji legend{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
 .uji-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:8px}
 @media (min-width:700px){.uji-list{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (max-width:420px){.uji-list{grid-template-columns:1fr;gap:6px}.uji-list span{padding:7px 10px;font-size:.88rem}}
+.uji-list span{overflow-wrap:anywhere}
 .uji-list label{cursor:pointer;display:block}
 .uji-list input{position:absolute;opacity:0;pointer-events:none}
 .uji-list span{display:flex;align-items:center;gap:8px;height:100%;padding:9px 12px;border-radius:14px;background:var(--pink-soft);font-weight:700;font-size:.92rem;border:2px solid transparent}
@@ -516,6 +523,15 @@ body{overflow-x:hidden}
       <rect x="60" y="66" width="34" height="9" rx="3" fill="#8fd3dc" stroke-width="2.2"/>
     </g>
   </symbol>
+  <symbol id="i-hitungdata" viewBox="0 0 100 100">
+    <image href="sheep-halaman.png" x="0" y="0" width="100" height="100"/>
+    <g stroke="#1f3d86" stroke-width="2.2" stroke-linejoin="round">
+      <rect x="58" y="62" width="36" height="32" rx="4" fill="#fff"/>
+      <rect x="64" y="80" width="6" height="9" fill="#9ed48f" stroke-width="1.6"/>
+      <rect x="73" y="73" width="6" height="16" fill="#f2c94c" stroke-width="1.6"/>
+      <rect x="82" y="68" width="6" height="21" fill="#e8679a" stroke-width="1.6"/>
+    </g>
+  </symbol>
   <symbol id="i-carijurnal" viewBox="0 0 100 100">
     <image href="sheep-halaman.png" x="0" y="0" width="100" height="100"/>
     <g stroke="#1f3d86" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
@@ -619,7 +635,14 @@ body{overflow-x:hidden}
         <span class="ico"><svg><use href="#i-caridata"/></svg></span>
         <span class="from"><span class="m">Mulai </span>Rp2.000/data</span>
         <h2>Cari &amp; Tabulasi Data</h2>
-        <p>Khusus data BEI jurusan Akuntansi: cari, tabulasi &amp; hitung data</p>
+        <p>Khusus data BEI untuk jurusan Akuntansi + kalkulator</p>
+        <span class="go">Lihat harga <svg width="18" height="18"><use href="#i-next"/></svg></span>
+      </a>
+      <a class="tile" href="#hitung-data">
+        <span class="ico"><svg><use href="#i-hitungdata"/></svg></span>
+        <span class="from"><span class="m">Mulai </span>Rp15.000/uji</span>
+        <h2>Hitung Data</h2>
+        <p>Olah data SPSS, SmartPLS, EViews, Stata, JASP, Excel + simulasi</p>
         <span class="go">Lihat harga <svg width="18" height="18"><use href="#i-next"/></svg></span>
       </a>
       <a class="tile" href="#cari-jurnal">
@@ -1209,21 +1232,58 @@ body{overflow-x:hidden}
       <p class="note">Kalau hasil kalkulator <b>di atas Rp3 juta</b> atau kamu <b>ragu dengan harga yang tertera</b>, silakan <a href="https://jokibyjerissa.vercel.app/?mode=tanya&amp;layanan=Tugas%20Lainnya#pesan" target="_blank" rel="noopener">hubungi admin</a> buat diskusi harga, karena ada hitungan tersendiri dan diskon.</p>
     </div>
 
-    <h3 class="sec">Hitung Data</h3>
-    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))">
+    <div class="order" data-order></div>
+  </div>
+
+  <!-- HITUNG DATA -->
+  <div class="view" id="hitung-data" hidden>
+    <a class="back" href="#"><svg width="18" height="18"><use href="#i-back"/></svg>Kembali ke menu</a>
+    <div class="page-head">
+      <span class="ico"><svg><use href="#i-hitungdata"/></svg></span>
+      <div><h2>Hitung Data</h2><p>Olah dan analisis data penelitian pakai <i>software</i> pilihan kamu, sudah termasuk <i>output</i> dan interpretasi. Biaya dihitung dari jenis pengerjaan (dengan atau tanpa manipulasi data), jumlah uji, dan jumlah sampel.</p></div>
+    </div>
+    <div class="sw" aria-label="Software yang tersedia"><span>SPSS</span><span>SmartPLS</span><span>EViews</span><span>Stata</span><span>JASP</span><span>Excel</span></div>
+    <div class="grid">
       <div class="card">
-        <h4><small>Olah data penelitian</small>Per uji statistik</h4>
+        <h4><small>Tarif per uji</small>Tanpa manipulasi data</h4>
         <ul class="tiers">
-          <li class="acc"><span class="rev">1 uji<small>Mulai dari, sudah termasuk output &amp; interpretasi</small></span><span class="price">Rp15.000</span></li>
+          <li class="acc"><span class="rev">1 uji<small>Harga sama untuk semua <i>software</i></small></span><span class="price">Rp15.000</span></li>
         </ul>
-        <p class="note">Harga final tiap uji menyesuaikan model, jumlah variabel, dan software. Admin konfirmasi dulu sebelum dikerjakan.</p>
+      </div>
+      <div class="card">
+        <h4><small>Tarif per uji</small>Dengan manipulasi data</h4>
+        <ul class="tiers">
+          <li class="acc"><span class="rev">1 uji<small>Harga sama untuk semua <i>software</i></small></span><span class="price">Rp25.000</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4><small>Tambahan</small>Jumlah sampel</h4>
+        <ul class="tiers">
+          <li><span class="rev">Sampai 50 sampel</span><span class="price">+Rp0</span></li>
+          <li><span class="rev">Tiap 50 sampel berikutnya</span><span class="price">+Rp10.000</span></li>
+        </ul>
+        <p class="note">Contoh: 100 sampel +Rp10.000, 150 sampel +Rp20.000.</p>
       </div>
     </div>
     <div class="card calc" id="hd-calc">
-      <h4><small>Simulasi</small>Hitung biaya hitung data</h4>
-      <fieldset class="uji">
+      <h4><small>Simulasi</small>Hitung biaya olah data</h4>
+      <div class="calc-row three">
+        <div class="field"><label for="hd-sw">Software</label><select id="hd-sw"><option>SPSS</option><option>SmartPLS</option><option>EViews</option><option>Stata</option><option>JASP</option><option>Excel</option></select></div>
+        <div class="field"><label for="hd-sampel">Jumlah sampel</label><input id="hd-sampel" type="number" inputmode="numeric" min="1" step="1" value="100"></div>
+        <div class="field"><label for="hd-var">Jumlah variabel</label><select id="hd-var"></select></div>
+      </div>
+      <fieldset class="seg">
+        <legend>Jenis pengerjaan</legend>
+        <div>
+          <label><input type="radio" name="hd-manip" value="15000" checked><span>Tanpa manipulasi · Rp15.000/uji</span></label>
+          <label><input type="radio" name="hd-manip" value="25000"><span>Dengan manipulasi · Rp25.000/uji</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="uji" data-grup="umum">
         <legend>Pilih uji yang dibutuhkan</legend>
         <div class="uji-list">
+          <label><input type="checkbox" name="hd-uji" value="Uji validitas"><span>Uji validitas</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Uji reliabilitas"><span>Uji reliabilitas</span></label>
           <label><input type="checkbox" name="hd-uji" value="Statistik deskriptif" checked><span>Statistik deskriptif</span></label>
           <label><input type="checkbox" name="hd-uji" value="Uji normalitas" checked><span>Uji normalitas</span></label>
           <label><input type="checkbox" name="hd-uji" value="Uji multikolinearitas" checked><span>Uji multikolinearitas</span></label>
@@ -1240,18 +1300,32 @@ body{overflow-x:hidden}
           <label><input type="checkbox" name="hd-uji" value="Uji mediasi / Sobel"><span>Uji mediasi / Sobel</span></label>
         </div>
       </fieldset>
+      <fieldset class="uji" data-grup="pls" hidden>
+        <legend>Pilih uji yang dibutuhkan (PLS-SEM)</legend>
+        <div class="uji-list">
+          <label><input type="checkbox" name="hd-uji" value="Validitas konvergen (outer loading, AVE)" checked><span>Validitas konvergen (outer loading, AVE)</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Validitas diskriminan (Fornell-Larcker, HTMT)" checked><span>Validitas diskriminan (Fornell-Larcker, HTMT)</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Reliabilitas (Cronbach's alpha, CR)" checked><span>Reliabilitas (Cronbach's alpha, CR)</span></label>
+          <label><input type="checkbox" name="hd-uji" value="R-square" checked><span>R-square</span></label>
+          <label><input type="checkbox" name="hd-uji" value="F-square" checked><span>F-square</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Q-square" checked><span>Q-square</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Uji hipotesis (bootstrapping)" checked><span>Uji hipotesis (bootstrapping)</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Uji mediasi"><span>Uji mediasi</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Uji moderasi"><span>Uji moderasi</span></label>
+          <label><input type="checkbox" name="hd-uji" value="Model fit (SRMR)"><span>Model fit (SRMR)</span></label>
+        </div>
+      </fieldset>
       <div class="calc-row">
         <div class="field"><label for="hd-lain">Uji lainnya (jumlah)</label><input id="hd-lain" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
-        <label class="hd-gab"><input type="checkbox" id="hd-gabung" checked> Gabungkan dengan biaya cari &amp; tabulasi data di atas</label>
       </div>
       <div class="result" aria-live="polite">
-        <small>Estimasi biaya hitung data</small>
+        <small>Estimasi biaya</small>
         <span class="total" id="hd-total">Rp135.000</span>
-        <small id="hd-detail">9 uji × Rp15.000</small>
-        <small class="hd-sum" id="hd-sum"></small>
+        <small id="hd-detail"></small>
       </div>
       <p class="cd-big" id="hd-big" hidden>Totalnya di atas Rp3 juta. Silakan <a href="https://jokibyjerissa.vercel.app/?mode=tanya&amp;layanan=Tugas%20Lainnya#pesan" target="_blank" rel="noopener">hubungi admin</a> buat diskusi harga, karena ada hitungan tersendiri dan diskon 💬</p>
-      <p class="note">Ini simulasi dengan harga mulai Rp15.000 per uji. Kalau bingung uji apa yang dibutuhkan atau <b>ragu dengan harganya</b>, <a href="https://jokibyjerissa.vercel.app/?mode=tanya&amp;layanan=Tugas%20Lainnya#pesan" target="_blank" rel="noopener">hubungi admin</a> dulu ya.</p>
+      <p class="note">Ini simulasi. Harga final menyesuaikan model dan data kamu, dan admin konfirmasi dulu sebelum dikerjakan.</p>
+      <p class="note">Kalau hasil simulasi <b>di atas Rp3 juta</b> atau kamu <b>ragu dengan harga yang tertera</b>, silakan <a href="https://jokibyjerissa.vercel.app/?mode=tanya&amp;layanan=Tugas%20Lainnya#pesan" target="_blank" rel="noopener">hubungi admin</a> buat diskusi harga, karena ada hitungan tersendiri dan diskon.</p>
     </div>
     <div class="order" data-order></div>
   </div>
@@ -1340,7 +1414,7 @@ body{overflow-x:hidden}
 (function(){
   // Order strip on every detail page
   var layanan={bab:'Skripsi Bab I / II / III / IV','skripsi-full':'Skripsi Full',paket:'Proposal Skripsi','per-halaman':'Makalah, Essay, atau Tugas Lainnya','convert-jurnal':'Skripsi ke Artikel','formatting':'Formatting Makalah / Formatting Skripsi',metopen:'Tugas Lainnya'};
-  var opsi={'cari-data':'Tugas Lainnya','cari-jurnal':'Cari Jurnal','power-point':'Power Point','literature-review':'Literature Review','skripsi-full':'Skripsi Full',paket:'Proposal Skripsi','per-halaman':'Makalah','convert-jurnal':'Skripsi ke Artikel','formatting':'Formatting Skripsi',metopen:'Tugas Lainnya'};
+  var opsi={'cari-data':'Tugas Lainnya','hitung-data':'Tugas Lainnya','cari-jurnal':'Cari Jurnal','power-point':'Power Point','literature-review':'Literature Review','skripsi-full':'Skripsi Full',paket:'Proposal Skripsi','per-halaman':'Makalah','convert-jurnal':'Skripsi ke Artikel','formatting':'Formatting Skripsi',metopen:'Tugas Lainnya'};
   function formUrl(mode,v){var q='?mode='+mode+(opsi[v]?'&layanan='+encodeURIComponent(opsi[v]):'');return 'https://jokibyjerissa.vercel.app/'+q+'#pesan';}
   document.querySelectorAll('[data-order]').forEach(function(el){
     var v=el.closest('.view').id, l=layanan[v];
@@ -1357,7 +1431,7 @@ body{overflow-x:hidden}
     a.href='https://jokibyjerissa.vercel.app/?mode=tanya&layanan='+encodeURIComponent(a.dataset.layanan)+'#pesan';
     a.target='_blank'; a.rel='noopener';
   });
-  var views=['bab','paket','per-halaman','convert-jurnal','formatting','metopen','lainnya','skripsi-full','literature-review','power-point','cari-jurnal','cari-data'];
+  var views=['bab','paket','per-halaman','convert-jurnal','formatting','metopen','lainnya','skripsi-full','literature-review','power-point','cari-jurnal','cari-data','hitung-data'];
   var alias={proposal:'bab'};
   function route(){
     var h=location.hash.slice(1); h=alias[h]||h;
@@ -1519,22 +1593,28 @@ body{overflow-x:hidden}
     document.querySelectorAll('input[name="cd-level"]').forEach(function(x){x.addEventListener('change',upd)});
     upd();
   })();
-  // Simulasi hitung data: Rp15.000 per uji
+  // Simulasi Hitung Data — ubah angka tarif di sini
   (function(){
     var box=document.getElementById('hd-calc'); if(!box)return;
+    var TARIF={sampelDasar:50, perSampel:50, tambahSampel:10000, batasTotal:3000000};
     var fmt=function(n){return 'Rp'+n.toLocaleString('id-ID')};
-    var lain=document.getElementById('hd-lain'),gab=document.getElementById('hd-gabung'),tot=document.getElementById('hd-total'),det=document.getElementById('hd-detail'),sum=document.getElementById('hd-sum'),big=document.getElementById('hd-big'),cd=document.getElementById('cd-total');
-    var HARGA=15000;
+    var sw=document.getElementById('hd-sw'),sm=document.getElementById('hd-sampel'),vr=document.getElementById('hd-var'),lain=document.getElementById('hd-lain'),
+        tot=document.getElementById('hd-total'),det=document.getElementById('hd-detail'),big=document.getElementById('hd-big');
+    for(var i=1;i<=15;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' variabel';if(i===3)o.selected=true;vr.appendChild(o);}
     function upd(){
-      var k=box.querySelectorAll('input[name="hd-uji"]:checked').length, x=Math.max(0,Math.floor(Number(lain.value)||0)), n=k+x, h=n*HARGA;
-      tot.textContent=fmt(h);
-      det.textContent=n?(n+' uji × '+fmt(HARGA)+(x?' ('+k+' dipilih + '+x+' lainnya)':'')):'Pilih minimal 1 uji dulu, ya';
-      var c=Number((cd&&cd.textContent||'').replace(/\D/g,''))||0, all=gab.checked?h+c:h;
-      sum.textContent=gab.checked?'Total dengan cari & tabulasi data: '+fmt(c)+' + '+fmt(h)+' = '+fmt(h+c):'';
-      big.hidden=all<=3000000;
+      var pls=sw.value==='SmartPLS';
+      box.querySelector('[data-grup="umum"]').hidden=pls; box.querySelector('[data-grup="pls"]').hidden=!pls;
+      var grup=box.querySelector('[data-grup="'+(pls?'pls':'umum')+'"]');
+      var k=grup.querySelectorAll('input:checked').length, x=Math.max(0,Math.floor(Number(lain.value)||0)), n=k+x;
+      var harga=Number(box.querySelector('input[name="hd-manip"]:checked').value), manip=harga>15000;
+      var v=Number(vr.value), s=Math.max(0,Math.floor(Number(sm.value)||0));
+      var bUji=n*harga, kel=Math.max(0,Math.ceil((s-TARIF.sampelDasar)/TARIF.perSampel)), bSam=kel*TARIF.tambahSampel;
+      var total=n?bUji+bSam:0; tot.textContent=fmt(total);
+      if(!n){det.textContent='Pilih minimal 1 uji dulu, ya';}
+      else det.textContent=sw.value+' · '+v+' variabel · '+(manip?'dengan':'tanpa')+' manipulasi · '+n+' uji × '+fmt(harga)+' = '+fmt(bUji)+(bSam?' · +'+fmt(bSam)+' (sampel '+s.toLocaleString('id-ID')+')':'');
+      big.hidden=!(total>TARIF.batasTotal);
     }
-    box.addEventListener('change',upd); lain.addEventListener('input',upd);
-    if(cd)new MutationObserver(upd).observe(cd,{childList:true,characterData:true,subtree:true});
+    box.addEventListener('change',upd); box.addEventListener('input',upd);
     upd();
   })();
 })();
